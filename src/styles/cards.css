@@ -1,0 +1,98 @@
+/* ═══════════ Anime cards ═══════════ */
+.cards-tall { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.cards-wide { display: grid; gap: 20px; }
+.airing-layout { display: flex; align-items: flex-start; gap: 24px; }
+.airing-layout .cards-wide { flex: 1; min-width: 0; }
+
+.card { position: relative; padding: 14px; display: flex; flex-direction: column; gap: 14px; transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-2px); }
+.card-wide { padding: 18px; flex-direction: row; gap: 18px; }
+.card.is-highlight { animation: card-pulse 1.6s ease 2; }
+@keyframes card-pulse { 50% { box-shadow: 0 0 0 3px var(--ac), 0 18px 40px -14px var(--sh); } }
+.card.is-also { border-color: var(--ac); }
+
+.cover { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 16px; font: 800 26px 'Plus Jakarta Sans', sans-serif; color: var(--ct); background: linear-gradient(155deg, var(--c1), var(--c2) 40%, var(--c3) 75%, var(--c4)); box-shadow: 0 14px 26px -10px var(--sh); }
+.card-tall .cover { width: 100%; height: 210px; }
+.card-wide .cover { width: 136px; height: 196px; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The whole poster at its own proportions, on a soft blurred copy of itself */
+.cover .cover-img { object-fit: contain; }
+.cover .cover-bg  { object-fit: cover; filter: blur(14px) saturate(1.2); transform: scale(1.3); opacity: .6; }
+.cover-broken { flex-direction: column; gap: 4px; font-size: 13px; }
+.cover-day { position: absolute; left: 8px; top: 8px; z-index: 1; }
+.cover-also { position: absolute; left: 8px; bottom: 8px; z-index: 1; }
+
+.card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.chip-slot:empty, .card-extras:empty, .stat-line:empty { display: none; }
+.card-extras { display: flex; flex-direction: column; gap: 10px; }
+
+/* Tall cards share their rows across a line of cards: cover, title, details, bars and buttons
+   all line up, whatever the title length. (Browsers without subgrid fall back to a plain column.) */
+@supports (grid-template-rows: subgrid) {
+  .card-tall { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+  .card-tall .card-body { display: contents; }
+  .card-tall .chip-slot:empty, .card-tall .card-extras:empty, .card-tall .stat-line:empty { display: block; }
+  .card-tall .card-actions { align-self: end; margin-top: 0; }
+}
+.card-title { font-size: 17px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.card-wide .card-title { font-size: 18px; }
+.card-meta { color: var(--mu); font-size: 13px; }
+.stat-line { display: flex; align-items: center; gap: 10px; }
+.stat-line .bar { flex: 1; }
+.stat-line .label { flex: none; width: 64px; }   /* same width on both rows, so the bars start and end in line */
+.stat-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: 'zero'; font-weight: 600; text-align: right; min-width: 64px; }
+.card-quote { color: var(--mu); font-size: 13px; text-indent: -.42em; hanging-punctuation: first; overflow-wrap: anywhere; }
+.card-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-actions .group { display: flex; gap: 10px; }
+.btn-ghost-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--mu); }
+.btn-ghost-icon:hover { color: var(--tx); background: var(--on); }
+.seasons-toggle { align-self: flex-start; height: 36px; padding: 0; border-radius: 12px; color: var(--ac); display: inline-flex; align-items: center; gap: 6px; }
+.seasons-toggle .ic { transition: transform .2s ease; }
+.seasons-toggle[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.season-list { display: grid; gap: 8px; padding: 12px; }
+.season-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.season-row .bar { grid-column: 1 / -1; height: 8px; }
+.season-name { font-weight: 600; }
+.season-ctrl { display: flex; align-items: center; gap: 6px; }
+.season-ctrl button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--nm); box-shadow: 3px 3px 8px var(--sh), -2px -2px 6px var(--hl); }
+.season-ctrl .ic { width: 16px; height: 16px; }
+
+/* ═══════════ "This week" panel and the full Week view ═══════════ */
+.week-rail { width: 300px; flex: none; padding: 22px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 24px; }
+.week-rail h2 { font-size: 18px; font-weight: 700; }
+.week-rail-row { display: flex; gap: 8px; padding: 10px 14px; border-radius: 16px; }
+.week-rail-row .d { width: 44px; flex: none; font-weight: 600; color: var(--mu); }
+.week-rail-row .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.week-rail-row.today { background: var(--on); box-shadow: 4px 4px 10px var(--sh), -3px -3px 8px var(--hl); }
+.week-rail-row.today .d { color: var(--ac); }
+.week-rail-row.today .t { font-weight: 700; }
+
+.week-days { display: grid; gap: 10px; }
+.week-day { display: flex; align-items: center; gap: 20px; min-height: 104px; padding: 14px 18px; border-radius: 22px; }
+.week-day.today { box-shadow: 0 0 0 2px var(--ac), 0 18px 40px -14px var(--sh); }
+.week-day-label { width: 96px; flex: none; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.week-day-label h3 { font-size: 18px; font-weight: 700; }
+.week-day.today h3 { color: var(--ac); }
+.week-items { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.week-mini { display: flex; align-items: center; gap: 14px; padding: 12px; min-width: 240px; text-align: left; }
+.week-mini .cover { width: 44px; height: 64px; border-radius: 10px; font-size: 15px; }
+.week-mini strong { display: block; font-size: 15px; }
+.day-strip { display: none; }
+
+@media (max-width: 760px) {
+  .cards-tall { grid-template-columns: 1fr; gap: 14px; }
+  .card-wide { padding: 12px; gap: 12px; }
+  .card-wide .cover { width: 104px; height: 150px; }
+  .card-tall .cover { height: 176px; }
+  .airing-layout { flex-direction: column; }
+  .week-rail { display: none; }
+  .day-strip { display: flex; gap: 6px; margin: 4px 0 14px; }
+  .day-strip > div { flex: 1; min-width: 0; height: 60px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--mu); font-size: 13px; background: var(--in); box-shadow: inset 3px 3px 6px var(--sh), inset -2px -2px 5px var(--hl); }
+  .day-strip > div.today { color: var(--ac); background: var(--nm); box-shadow: 0 0 0 2px var(--ac), 6px 6px 14px var(--sh); }
+  .day-strip i { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+  .day-strip i.has { background: var(--ac); }
+  .week-day { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .week-day-label { flex-direction: row; align-items: center; width: auto; }
+  .week-items { width: 100%; }
+  .week-mini { min-width: 0; width: 100%; }
+}
